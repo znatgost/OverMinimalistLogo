@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>over minimalist logo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23b8955a' font-family='Georgia%2Cserif' font-size='22' font-style='italic'%3Eo%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Josefin+Sans:wght@200;300;400;700&family=Cinzel:wght@400;600;700&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=Abril+Fatface&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400;1,700&family=Italiana&family=Poiret+One&family=Space+Grotesk:wght@300;400;700&family=Raleway:ital,wght@0,200;0,400;0,700;1,200;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#080808;
+  --surface:#0f0f0f;
+  --surface-2:#161616;
+  --surface-3:#1e1e1e;
+  --border:rgba(255,255,255,0.06);
+  --border-hover:rgba(184,149,90,0.35);
+  --text:#ddd8cf;
+  --text-dim:rgba(221,216,207,0.35);
+  --text-mid:rgba(221,216,207,0.6);
+  --accent:#b8955a;
+  --accent-glow:rgba(184,149,90,0.12);
+  --accent-dim:rgba(184,149,90,0.08);
+  --radius:1px;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --t:0.28s;
+}
+
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+
+/* ── Grain ── */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* ── Header ── */
+.hdr{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.1rem 2rem;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:rgba(8,8,8,0.92);
+  backdrop-filter:blur(12px);
+  z-index:50;
+  animation:fadeDown .5s var(--ease) both;
+}
+
+.hdr-brand{display:flex;align-items:center;gap:.7rem}
+
+.hdr-mark{
+  width:26px;height:26px;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;font-weight:400;
+  color:#080808;letter-spacing:-.01em;
+  flex-shrink:0;
+}
+
+.hdr-name{
+  font-size:.65rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text);
+}
+
+.hdr-tag{
+  font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-dim);
+}
+
+/* ── Layout ── */
+.app{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  min-height:calc(100dvh - 53px);
+  animation:fadeIn .7s .15s var(--ease) both;
+}
+
+/* ── Preview panel ── */
+.preview{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:3rem 2.5rem;
+  gap:2.5rem;
+  border-right:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+
+.preview-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+.preview-lbl{
+  position:absolute;top:1.4rem;left:2rem;
+  font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--text-dim);
+}
+
+/* ── Canvas ── */
+.canvas-wrap{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  transition:background var(--t) var(--ease),
+             width .5s var(--ease),
+             height .5s var(--ease);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 30px 80px rgba(0,0,0,.7),
+    0 8px 20px rgba(0,0,0,.5);
+  flex-shrink:0;
+}
+
+.mono-letter{
+  display:block;
+  line-height:1;
+  user-select:none;
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  transition:
+    color var(--t) var(--ease),
+    font-size .3s var(--ease),
+    font-family .2s var(--ease),
+    opacity .2s var(--ease);
+}
+
+.canvas-wrap.empty .mono-letter{opacity:.12}
+
+/* ── Brand Kit ── */
+.bk{
+  display:flex;align-items:flex-end;gap:1.2rem;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .45s var(--ease),transform .45s var(--ease);
+  pointer-events:none;
+}
+.bk.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+.bk-col{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+
+.bk-label{
+  font-size:.55rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--text-dim);
+  align-self:flex-start;
+}
+
+.bk-box{
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:background var(--t) var(--ease);
+}
+.bk-box span{
+  line-height:1;
+  transition:color var(--t),font-family .2s,font-style .2s,font-weight .2s;
+}
+
+.bk-sz{
+  font-size:.5rem;color:var(--text-dim);
+  letter-spacing:.08em;
+}
+
+/* ── Controls ── */
+.ctrl{
+  background:var(--surface);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--surface-3) transparent;
+}
+
+.ctrl::-webkit-scrollbar{width:4px}
+.ctrl::-webkit-scrollbar-track{background:transparent}
+.ctrl::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:2px}
+
+.cs{
+  padding:1.4rem 1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.cs:last-child{border-bottom:none}
+
+.cs-lbl{
+  font-size:.58rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.cs-lbl::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--accent-dim),transparent);
+}
+
+/* Input */
+.input-wrap{position:relative}
+
+.brand-in{
+  width:100%;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  font-size:.95rem;font-weight:500;
+  padding:.8rem 1rem;
+  outline:none;
+  transition:border-color var(--t),box-shadow var(--t);
+  letter-spacing:.015em;
+  caret-color:var(--accent);
+}
+.brand-in::placeholder{color:var(--text-dim);font-weight:400}
+.brand-in:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-glow);
+}
+
+.input-hint{
+  font-size:.6rem;color:var(--text-dim);
+  margin-top:.5rem;letter-spacing:.06em;
+  display:flex;align-items:center;gap:.4rem;
+}
+.input-hint::before{
+  content:'';width:4px;height:4px;
+  background:var(--accent);opacity:.5;
+  border-radius:50%;flex-shrink:0;
+}
+
+/* Font grid */
+.font-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.4rem;
+}
+
+.font-opt{
+  padding:.6rem .3rem;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  cursor:pointer;
+  display:flex;flex-direction:column;
+  align-items:center;gap:.35rem;
+  transition:border-color var(--t),background var(--t),transform .15s;
+  position:relative;overflow:hidden;
+}
+.font-opt::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--accent-dim),transparent);
+  opacity:0;transition:opacity var(--t);
+}
+.font-opt:hover{border-color:var(--border-hover);transform:translateY(-1px)}
+.font-opt:hover::before{opacity:1}
+.font-opt.on{border-color:var(--accent);background:var(--accent-dim)}
+.font-opt.on::before{opacity:1}
+
+.font-prev{font-size:1.4rem;line-height:1;color:var(--text)}
+.font-n{font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+
+/* Style toggles */
+.style-row{display:flex;gap:.4rem}
+
+.stgl{
+  flex:1;padding:.5rem;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--text-dim);
+  font-family:'Syne',sans-serif;
+  font-size:.65rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;
+  transition:all var(--t);
+  text-align:center;
+}
+.stgl:hover{border-color:var(--border-hover);color:var(--text)}
+.stgl.on{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+
+/* Colors */
+.col-row{display:flex;gap:.75rem}
+
+.col-ctrl{flex:1;display:flex;flex-direction:column;gap:.45rem}
+
+.col-lbl{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+
+.col-btn{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  padding:.4rem .55rem;
+  cursor:pointer;
+  transition:border-color var(--t);
+  position:relative;
+}
+.col-btn:hover{border-color:var(--border-hover)}
+
+.col-sw{
+  width:20px;height:20px;
+  border:1px solid rgba(255,255,255,.08);
+  flex-shrink:0;
+  transition:background var(--t);
+}
+
+.col-hex{
+  font-size:.65rem;color:var(--text-mid);
+  letter-spacing:.04em;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+
+input[type=color]{
+  position:absolute;opacity:0;
+  width:0;height:0;pointer-events:none;
+}
+
+/* Presets */
+.presets{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+
+.preset{
+  width:20px;height:20px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.06);
+  transition:transform .15s,border-color var(--t);
+  flex-shrink:0;
+}
+.preset:hover{transform:scale(1.2);border-color:rgba(255,255,255,.3)}
+
+/* Ratio */
+.ratio-row{display:flex;gap:.4rem;flex-wrap:wrap}
+
+.ratio-btn{
+  padding:.45rem .7rem;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--text-dim);
+  font-family:'Syne',sans-serif;
+  font-size:.6rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;
+  transition:all var(--t);
+}
+.ratio-btn:hover{border-color:var(--border-hover);color:var(--text)}
+.ratio-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+
+/* Slider */
+.sl-row{display:flex;align-items:center;gap:.9rem}
+
+input[type=range]{
+  flex:1;-webkit-appearance:none;appearance:none;
+  height:1px;background:var(--border);
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:13px;height:13px;
+  background:var(--accent);
+  cursor:pointer;border-radius:50%;
+  transition:transform .2s,box-shadow .2s;
+}
+input[type=range]::-webkit-slider-thumb:hover{
+  transform:scale(1.3);
+  box-shadow:0 0 0 4px var(--accent-glow);
+}
+input[type=range]::-moz-range-thumb{
+  width:13px;height:13px;
+  background:var(--accent);border:none;
+  cursor:pointer;border-radius:50%;
+}
+
+.sl-val{
+  font-size:.65rem;color:var(--text-dim);
+  min-width:2.5rem;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Download */
+.dl-row{display:flex;gap:.6rem}
+
+.png-info{
+  margin-top:.6rem;
+  font-size:.58rem;letter-spacing:.1em;
+  color:var(--text-dim);text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+.png-info span{color:var(--text-mid)}
+
+.btn{
+  flex:1;padding:.85rem;
+  font-family:'Syne',sans-serif;
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  cursor:pointer;border:none;outline:none;
+  display:flex;align-items:center;
+  justify-content:center;gap:.4rem;
+  transition:all var(--t);
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,0);
+  transition:background .15s;
+}
+.btn:hover::after{background:rgba(255,255,255,.06)}
+
+.btn-g{background:var(--accent);color:#080808}
+.btn-g:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(184,149,90,.35);
+}
+
+.btn-s{
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+
+.btn:disabled{opacity:.25;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── Animations ── */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+  65%{transform:translate(-50%,-50%) scale(1.04)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes pulse{
+  0%,100%{opacity:.4}50%{opacity:1}
+}
+
+.do-pop{animation:pop .38s cubic-bezier(.34,1.56,.64,1) both}
+
+/* ── Mobile ── */
+@media(max-width:768px){
+  .app{
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr;
+  }
+  .preview{
+    border-right:none;
+    border-bottom:1px solid var(--border);
+    min-height:55vw;
+    padding:2rem 1.5rem;
+  }
+  .ctrl{overflow-y:visible}
+  .hdr-tag{display:none}
+  .hdr{padding:.9rem 1.25rem}
+  .preview-lbl{left:1.5rem}
+  .font-grid{grid-template-columns:repeat(4,1fr)}
+  .cs{padding:1.2rem 1.25rem}
+  .bk{gap:.9rem}
+}
+
+@media(max-width:480px){
+  .font-grid{grid-template-columns:repeat(4,1fr)}
+  .ratio-btn{padding:.4rem .55rem;font-size:.55rem}
+  .btn{font-size:.62rem;padding:.75rem}
+  .dl-row{gap:.4rem}
+}
+
+/* ── Scrollbar custom ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:2px}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-mark">o</div>
+    <span class="hdr-name">over minimalist logo</span>
+  </div>
+  <span class="hdr-tag">one letter. your brand.</span>
+</header>
+
+<div class="app">
+
+  <!-- ── PREVIEW ── -->
+  <div class="preview">
+    <div class="preview-bg-grid"></div>
+    <span class="preview-lbl">Live Preview</span>
+
+    <div class="canvas-wrap empty" id="cvWrap">
+      <span class="mono-letter" id="monoLetter">a</span>
+    </div>
+
+    <!-- Brand Kit -->
+    <div class="bk" id="bk">
+      <div class="bk-col"><span class="bk-label">Brand Kit</span></div>
+      <div class="bk-col">
+        <div class="bk-box" id="bk64" style="width:64px;height:64px">
+          <span id="bkL64" style="font-size:38px">a</span>
+        </div>
+        <span class="bk-sz">64px</span>
+      </div>
+      <div class="bk-col">
+        <div class="bk-box" id="bk48" style="width:48px;height:48px">
+          <span id="bkL48" style="font-size:28px">a</span>
+        </div>
+        <span class="bk-sz">48px</span>
+      </div>
+      <div class="bk-col">
+        <div class="bk-box" id="bk32" style="width:32px;height:32px">
+          <span id="bkL32" style="font-size:19px">a</span>
+        </div>
+        <span class="bk-sz">32px</span>
+      </div>
+      <div class="bk-col">
+        <div class="bk-box" id="bk16" style="width:16px;height:16px">
+          <span id="bkL16" style="font-size:9px">a</span>
+        </div>
+        <span class="bk-sz">16px</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTROLS ── -->
+  <div class="ctrl">
+
+    <!-- Brand name -->
+    <div class="cs">
+      <div class="cs-lbl">Brand Name</div>
+      <div class="input-wrap">
+        <input class="brand-in" id="brandIn"
+          type="text" placeholder="Enter brand name…"
+          maxlength="100" autocomplete="off" spellcheck="false">
+        <div class="input-hint">First letter · auto-lowercase · centered</div>
+      </div>
+    </div>
+
+    <!-- Typeface -->
+    <div class="cs">
+      <div class="cs-lbl">Typeface</div>
+      <div class="font-grid" id="fontGrid"></div>
+    </div>
+
+    <!-- Style -->
+    <div class="cs">
+      <div class="cs-lbl">Style</div>
+      <div class="style-row">
+        <button class="stgl" id="tgItalic">Italic</button>
+        <button class="stgl" id="tgBold">Bold</button>
+        <button class="stgl" id="tgLight">Light</button>
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <div class="cs">
+      <div class="cs-lbl">Colors</div>
+      <div class="col-row">
+        <div class="col-ctrl">
+          <span class="col-lbl">Letter</span>
+          <div class="col-btn" id="lcBtn">
+            <div class="col-sw" id="lcSw"></div>
+            <span class="col-hex" id="lcHex">#0a0a0a</span>
+            <input type="color" id="lcPick" value="#0a0a0a">
+          </div>
+        </div>
+        <div class="col-ctrl">
+          <span class="col-lbl">Background</span>
+          <div class="col-btn" id="bgBtn">
+            <div class="col-sw" id="bgSw"></div>
+            <span class="col-hex" id="bgHex">#ffffff</span>
+            <input type="color" id="bgPick" value="#ffffff">
+          </div>
+        </div>
+      </div>
+      <!-- Color presets -->
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <!-- Canvas shape -->
+    <div class="cs">
+      <div class="cs-lbl">Canvas</div>
+      <div class="ratio-row" id="ratioRow">
+        <button class="ratio-btn on" data-w="1"  data-h="1">1 : 1</button>
+        <button class="ratio-btn"   data-w="4"  data-h="3">4 : 3</button>
+        <button class="ratio-btn"   data-w="16" data-h="9">16 : 9</button>
+        <button class="ratio-btn"   data-w="4"  data-h="5">4 : 5</button>
+        <button class="ratio-btn"   data-w="2"  data-h="3">2 : 3</button>
+        <button class="ratio-btn"   data-w="21" data-h="29.7">A4</button>
+      </div>
+    </div>
+
+    <!-- Letter size -->
+    <div class="cs">
+      <div class="cs-lbl">Letter Size</div>
+      <div class="sl-row">
+        <input type="range" id="szSlider" min="15" max="92" value="55">
+        <span class="sl-val" id="szVal">55%</span>
+      </div>
+    </div>
+
+    <!-- Export -->
+    <div class="cs">
+      <div class="cs-lbl">Export</div>
+      <div class="dl-row">
+        <button class="btn btn-g" id="dlPNG" disabled>↓ PNG</button>
+        <button class="btn btn-s" id="dlSVG" disabled>↓ SVG</button>
+      </div>
+      <div class="png-info" id="pngInfo">PNG · <span id="pngSz">—</span> · longest side 2000 px</div>
+    </div>
+
+  </div><!-- /ctrl -->
+</div><!-- /app -->
+
+<script>
+// ─── FONTS CONFIG ───────────────────────────────────────────────
+const FONTS = [
+  // — Serifs —
+  { id:'cormorant', name:'Cormorant',  family:'Cormorant Garamond', caps:false, preview:'a' },
+  { id:'playfair',  name:'Playfair',   family:'Playfair Display',   caps:false, preview:'a' },
+  { id:'bodoni',    name:'Bodoni',     family:'Bodoni Moda',         caps:false, preview:'a' },
+  { id:'ebgaramond',name:'Garamond',   family:'EB Garamond',         caps:false, preview:'a' },
+  { id:'dmserif',   name:'DM Serif',   family:'DM Serif Display',    caps:false, preview:'a' },
+  { id:'spectral',  name:'Spectral',   family:'Spectral',            caps:false, preview:'a' },
+  { id:'fraunces',  name:'Fraunces',   family:'Fraunces',            caps:false, preview:'a' },
+  { id:'italiana',  name:'Italiana',   family:'Italiana',            caps:false, preview:'a' },
+  // — Display —
+  { id:'abril',     name:'Abril',      family:'Abril Fatface',       caps:false, preview:'a' },
+  { id:'cinzel',    name:'Cinzel',     family:'Cinzel',              caps:false, preview:'a' },
+  { id:'poiret',    name:'Poiret',     family:'Poiret One',          caps:false, preview:'a' },
+  { id:'bebas',     name:'Bebas',      family:'Bebas Neue',          caps:true,  preview:'A' },
+  // — Sans —
+  { id:'josefin',   name:'Josefin',    family:'Josefin Sans',        caps:false, preview:'a' },
+  { id:'raleway',   name:'Raleway',    family:'Raleway',             caps:false, preview:'a' },
+  { id:'space',     name:'Space',      family:'Space Grotesk',       caps:false, preview:'a' },
+  { id:'tenor',     name:'Tenor',      family:'Tenor Sans',          caps:false, preview:'a' },
+];
+
+// ─── COLOR PRESETS ───────────────────────────────────────────────
+const PRESETS = [
+  { letter:'#0a0a0a', bg:'#ffffff', label:'Classic' },
+  { letter:'#ffffff', bg:'#0a0a0a', label:'Inverted' },
+  { letter:'#b8955a', bg:'#0a0a0a', label:'Gold Night' },
+  { letter:'#0a0a0a', bg:'#f5f0e8', label:'Warm' },
+  { letter:'#1a2e4a', bg:'#e8eef5', label:'Navy' },
+  { letter:'#ffffff', bg:'#1a1a2e', label:'Midnight' },
+  { letter:'#2d5a2d', bg:'#f0f5f0', label:'Forest' },
+  { letter:'#7c2d2d', bg:'#fdf5f0', label:'Burgundy' },
+];
+
+// ─── STATE ───────────────────────────────────────────────────────
+const S = {
+  name: '',
+  letter: '',
+  letterColor: '#0a0a0a',
+  bgColor: '#ffffff',
+  fontFamily: 'Cormorant Garamond',
+  fontCaps: false,
+  italic: false,
+  bold: false,
+  light: false,
+  sizePct: 55,
+  ratio: { w:1, h:1 },
+};
+
+// ─── ELEMENTS ────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const cvWrap = $('cvWrap');
+const monoLetter = $('monoLetter');
+const bk = $('bk');
+const brandIn = $('brandIn');
+const lcPick = $('lcPick');
+const bgPick = $('bgPick');
+const lcSw = $('lcSw');
+const bgSw = $('bgSw');
+const lcHex = $('lcHex');
+const bgHex = $('bgHex');
+const szSlider = $('szSlider');
+const szVal = $('szVal');
+const dlPNG = $('dlPNG');
+const dlSVG = $('dlSVG');
+
+// ─── BUILD FONT GRID ─────────────────────────────────────────────
+const fontGrid = $('fontGrid');
+FONTS.forEach((f, i) => {
+  const el = document.createElement('div');
+  el.className = 'font-opt' + (i === 0 ? ' on' : '');
+  el.dataset.id = f.id;
+  el.innerHTML = `
+    <span class="font-prev" style="font-family:'${f.family}',serif">${f.preview}</span>
+    <span class="font-n">${f.name}</span>`;
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.font-opt').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    S.fontFamily = f.family;
+    S.fontCaps = f.caps;
+    render();
+  });
+  fontGrid.appendChild(el);
+});
+
+// ─── BUILD PRESETS ───────────────────────────────────────────────
+const presetsEl = $('presets');
+PRESETS.forEach(p => {
+  const el = document.createElement('div');
+  el.className = 'preset';
+  el.title = p.label;
+  el.style.background = `linear-gradient(135deg, ${p.letter} 50%, ${p.bg} 50%)`;
+  el.addEventListener('click', () => {
+    S.letterColor = p.letter;
+    S.bgColor = p.bg;
+    lcPick.value = p.letter;
+    bgPick.value = p.bg;
+    updateColorUI('letter');
+    updateColorUI('bg');
+    render();
+  });
+  presetsEl.appendChild(el);
+});
+
+// ─── CANVAS SIZING ───────────────────────────────────────────────
+function getSize() {
+  const panel = document.querySelector('.preview');
+  const maxW = Math.min(panel.clientWidth - 60, 520);
+  const maxH = Math.min(panel.clientHeight - 160, 440);
+  const { w, h } = S.ratio;
+  let W = maxW, H = Math.round(maxW * h / w);
+  if (H > maxH) { H = maxH; W = Math.round(maxH * w / h); }
+  return { W: Math.max(W, 80), H: Math.max(H, 80) };
+}
+
+// ─── FIT FONT SIZE (measureText to prevent overflow) ─────────────
+function fitFontSize(char, initPx, W, H, fs, fw) {
+  try {
+    const tmp = document.createElement('canvas');
+    const ctx = tmp.getContext('2d');
+    // measure at a large fixed size for accuracy, then scale
+    const probe = 400;
+    ctx.font = `${fs} ${fw} ${probe}px '${S.fontFamily}', serif`;
+    const m = ctx.measureText(char);
+    const gW = (m.actualBoundingBoxLeft  || 0) + (m.actualBoundingBoxRight   || 0);
+    const gH = (m.actualBoundingBoxAscent|| 0) + (m.actualBoundingBoxDescent || 0);
+    if (!gW || !gH) return initPx;
+    // how large can we go and still fit inside W×H with 6% breathing room each side
+    const maxW = W * 0.88;
+    const maxH = H * 0.88;
+    const maxPxFromW = probe * maxW / gW;
+    const maxPxFromH = probe * maxH / gH;
+    const maxPx = Math.min(maxPxFromW, maxPxFromH);
+    return Math.round(Math.min(initPx, maxPx));
+  } catch(e) { return initPx; }
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────
+let prevLetter = null;
+
+function render() {
+  const letter = S.letter;
+  const has = !!letter;
+  const displayChar = S.fontCaps
+    ? (letter || 'a').toUpperCase()
+    : (letter || 'a').toLowerCase();
+
+  // Animate on letter change
+  if (letter && letter !== prevLetter) {
+    monoLetter.classList.remove('do-pop');
+    void monoLetter.offsetWidth;
+    monoLetter.classList.add('do-pop');
+    prevLetter = letter;
+  }
+
+  monoLetter.textContent = displayChar;
+
+  // Font style
+  const fw = S.light ? '300' : S.bold ? '700' : '400';
+  const fs = S.italic ? 'italic' : 'normal';
+  monoLetter.style.fontFamily = `'${S.fontFamily}',serif`;
+  monoLetter.style.fontStyle  = fs;
+  monoLetter.style.fontWeight = fw;
+  monoLetter.style.color = has ? S.letterColor : '#555';
+
+  // Canvas size + auto-fit font
+  const { W, H } = getSize();
+  const smaller = Math.min(W, H);
+  const initPx = Math.round(smaller * S.sizePct / 100);
+  const px = fitFontSize(displayChar, initPx, W, H, fs, fw);
+  monoLetter.style.fontSize = px + 'px';
+  cvWrap.style.width  = W + 'px';
+  cvWrap.style.height = H + 'px';
+  cvWrap.style.background = S.bgColor;
+
+  // PNG size display
+  const pngSzEl = $('pngSz');
+  if (pngSzEl) {
+    const sc = 2000 / Math.max(W, H);
+    pngSzEl.textContent = `${Math.round(W*sc)} × ${Math.round(H*sc)} px`;
+  }
+
+  // State classes
+  cvWrap.classList.toggle('empty', !has);
+  bk.classList.toggle('show', has);
+  dlPNG.disabled = !has;
+  dlSVG.disabled = !has;
+
+  // Brand kit
+  const bkItems = [
+    { box:'bk64', ltr:'bkL64', sz:64, fz:38 },
+    { box:'bk48', ltr:'bkL48', sz:48, fz:28 },
+    { box:'bk32', ltr:'bkL32', sz:32, fz:19 },
+    { box:'bk16', ltr:'bkL16', sz:16, fz:9  },
+  ];
+  bkItems.forEach(bi => {
+    const box = $(bi.box), ltr = $(bi.ltr);
+    if (!box || !ltr) return;
+    box.style.background = S.bgColor;
+    ltr.textContent = has ? displayChar : '';
+    ltr.style.fontFamily = `'${S.fontFamily}',serif`;
+    ltr.style.fontStyle  = fs;
+    ltr.style.fontWeight = fw;
+    ltr.style.color = S.letterColor;
+    ltr.style.fontSize = bi.fz + 'px';
+  });
+}
+
+// ─── COLOR UI ────────────────────────────────────────────────────
+function updateColorUI(which) {
+  if (which === 'letter') {
+    lcSw.style.background = S.letterColor;
+    lcHex.textContent = S.letterColor;
+  } else {
+    bgSw.style.background = S.bgColor;
+    bgHex.textContent = S.bgColor;
+  }
+}
+
+// Init color swatches
+updateColorUI('letter');
+updateColorUI('bg');
+
+$('lcBtn').addEventListener('click', () => lcPick.click());
+$('bgBtn').addEventListener('click', () => bgPick.click());
+
+lcPick.addEventListener('input', e => {
+  S.letterColor = e.target.value;
+  updateColorUI('letter');
+  render();
+});
+bgPick.addEventListener('input', e => {
+  S.bgColor = e.target.value;
+  updateColorUI('bg');
+  render();
+});
+
+// ─── BRAND INPUT ─────────────────────────────────────────────────
+brandIn.addEventListener('input', e => {
+  const v = e.target.value;
+  S.name = v;
+  S.letter = v.trim() ? v.trim()[0] : '';
+  render();
+});
+brandIn.focus();
+
+// ─── STYLE TOGGLES ───────────────────────────────────────────────
+function makeToggle(id, prop) {
+  const el = $(id);
+  el.addEventListener('click', () => {
+    S[prop] = !S[prop];
+    el.classList.toggle('on', S[prop]);
+    // mutual exclusion bold/light
+    if (prop === 'bold' && S[prop]) { S.light = false; $('tgLight').classList.remove('on'); }
+    if (prop === 'light' && S[prop]) { S.bold = false; $('tgBold').classList.remove('on'); }
+    render();
+  });
+}
+makeToggle('tgItalic', 'italic');
+makeToggle('tgBold',   'bold');
+makeToggle('tgLight',  'light');
+
+// ─── ASPECT RATIO ────────────────────────────────────────────────
+document.querySelectorAll('.ratio-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    S.ratio = { w: parseFloat(btn.dataset.w), h: parseFloat(btn.dataset.h) };
+    render();
+  });
+});
+
+// ─── SIZE SLIDER ─────────────────────────────────────────────────
+szSlider.addEventListener('input', e => {
+  S.sizePct = parseInt(e.target.value);
+  szVal.textContent = e.target.value + '%';
+  render();
+});
+
+// ─── RESIZE HANDLER ──────────────────────────────────────────────
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(render, 80);
+});
+
+// ─── DOWNLOAD PNG ────────────────────────────────────────────────
+dlPNG.addEventListener('click', () => {
+  if (!S.letter) return;
+  const { W, H } = getSize();
+  const SCALE = 2000 / Math.max(W, H);
+  const cW = Math.round(W * SCALE), cH = Math.round(H * SCALE);
+  const canvas = document.createElement('canvas');
+  canvas.width = cW; canvas.height = cH;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = S.bgColor;
+  ctx.fillRect(0, 0, cW, cH);
+  const fw = S.light ? '300' : S.bold ? '700' : '400';
+  const fs = S.italic ? 'italic' : 'normal';
+  const smaller = Math.min(cW, cH);
+  const initPx = Math.round(smaller * S.sizePct / 100);
+  const displayChar = S.fontCaps ? S.letter.toUpperCase() : S.letter.toLowerCase();
+  // use same fit logic so PNG matches preview exactly
+  const px = fitFontSize(displayChar, initPx, cW, cH, fs, fw);
+  ctx.font = `${fs} ${fw} ${px}px '${S.fontFamily}', serif`;
+  ctx.fillStyle = S.letterColor;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(displayChar, cW / 2, cH / 2);
+  const a = document.createElement('a');
+  a.download = (S.name.toLowerCase().replace(/\s+/g,'-') || 'logo') + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+});
+
+// ─── DOWNLOAD SVG ────────────────────────────────────────────────
+dlSVG.addEventListener('click', () => {
+  if (!S.letter) return;
+  const { W, H } = getSize();
+  const eW = W * 4, eH = H * 4;
+  const smaller = Math.min(eW, eH);
+  const px = Math.round(smaller * S.sizePct / 100);
+  const fw = S.light ? '300' : S.bold ? '700' : '400';
+  const fs = S.italic ? 'italic' : 'normal';
+  const displayChar = S.fontCaps ? S.letter.toUpperCase() : S.letter.toLowerCase();
+  const gfSlug = S.fontFamily.replace(/ /g,'+');
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${eW} ${eH}" width="${eW}" height="${eH}">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=${gfSlug}:ital,wght@${fs==='italic'?'1':'0'},${fw}&amp;display=swap');</style>
+  </defs>
+  <rect width="${eW}" height="${eH}" fill="${S.bgColor}"/>
+  <text x="${eW/2}" y="${eH/2}"
+    font-family="${S.fontFamily}, serif"
+    font-size="${px}"
+    font-style="${fs}"
+    font-weight="${fw}"
+    fill="${S.letterColor}"
+    text-anchor="middle"
+    dominant-baseline="central"
+  >${displayChar}</text>
+</svg>`;
+  const blob = new Blob([svg], { type:'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.download = (S.name.toLowerCase().replace(/\s+/g,'-') || 'monogram') + '.svg';
+  a.href = url; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ─── INIT ────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
